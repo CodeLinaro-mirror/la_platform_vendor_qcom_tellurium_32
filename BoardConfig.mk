@@ -118,6 +118,8 @@ TARGET_LDPRELOAD := libNimsWrap.so
 #Enable HW based full disk encryption
 TARGET_HW_DISK_ENCRYPTION := true
 
+TARGET_COMPILE_WITH_MSM_KERNEL := true
+
 # Enable sensor multi HAL
 USE_SENSOR_MULTI_HAL := true
 
