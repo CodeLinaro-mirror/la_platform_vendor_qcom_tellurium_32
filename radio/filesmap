@@ -34,6 +34,7 @@ tz.mbn                  /dev/block/bootdevice/by-name/tz
 rpm.mbn                 /dev/block/bootdevice/by-name/rpm
 emmc_appsboot.mbn       /dev/block/bootdevice/by-name/aboot
 hyp.mbn                 /dev/block/bootdevice/by-name/hyp
+adspso.mbn              /dev/block/bootdevice/by-name/dsp
 
 # filename + .bak       backup partition
 
