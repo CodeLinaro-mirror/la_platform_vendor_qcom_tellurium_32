@@ -23,7 +23,7 @@ endif
 PRODUCT_COPY_FILES += device/qcom/msm8952_32/whitelistedapps.xml:system/etc/whitelistedapps.xml
 
 PRODUCT_PROPERTY_OVERRIDES += \
-       dalvik.vm.heapgrowthlimit=128m \
+       dalvik.vm.heapgrowthlimit=256m \
        dalvik.vm.heapminfree=6m \
        dalvik.vm.heapstartsize=14m
 $(call inherit-product, device/qcom/common/common.mk)
@@ -173,3 +173,5 @@ endif
 # Sensor HAL conf file
 PRODUCT_COPY_FILES += \
      device/qcom/msm8952_32/sensors/hals.conf:system/etc/sensors/hals.conf
+
+PRODUCT_AAPT_CONFIG += xlarge large
