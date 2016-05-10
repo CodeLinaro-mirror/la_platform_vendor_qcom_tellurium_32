@@ -12,144 +12,50 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 #
-# config.mk
-#
-# Product-specific compile-time definitions.
-#
 
-ifeq ($(TARGET_ARCH),)
-TARGET_ARCH := arm
-endif
+# Select the SoC
+$(call set_soc, qcom, msm8952)
 
-TARGET_KERNEL_CROSS_COMPILE_PREFIX := $(PWD)/prebuilts/gcc/linux-x86/arm/arm-eabi-4.8/bin/arm-eabi-
-BOARD_USES_GENERIC_AUDIO := true
+# Add wifi controlller
+$(call add_peripheral, qcom, wifi/wcn3620)
 
--include $(QCPATH)/common/msm8952_32/BoardConfigVendor.mk
-TARGET_COMPILE_WITH_MSM_KERNEL := true
-TARGET_KERNEL_APPEND_DTB := true
-#TODO: Fix-me: Setting TARGET_HAVE_HDMI_OUT to false
-# to get rid of compilation error.
-TARGET_HAVE_HDMI_OUT := false
-TARGET_USES_OVERLAY := true
-NUM_FRAMEBUFFER_SURFACE_BUFFERS := 3
-TARGET_NO_BOOTLOADER := false
-TARGET_NO_KERNEL := false
-TARGET_NO_RADIOIMAGE := true
-TARGET_NO_RPC := true
-BOOTLOADER_GCC_VERSION := arm-eabi-4.8
-BOOTLOADER_PLATFORM := msm8952# use msm8952 LK configuration
-
-#PCI RCS
-TARGET_USES_PCI_RCS := false
-
-#PCI RCS
-TARGET_USES_PCI_RCS := false
-
-# Enables CSVT
-TARGET_USES_CSVT := true
-
-TARGET_GLOBAL_CFLAGS += -mfpu=neon -mfloat-abi=softfp
-TARGET_GLOBAL_CPPFLAGS += -mfpu=neon -mfloat-abi=softfp
-TARGET_CPU_ABI  := armeabi-v7a
-TARGET_CPU_ABI2 := armeabi
-TARGET_CPU_VARIANT := cortex-a53
-TARGET_ARCH_VARIANT := armv7-a-neon
-TARGET_CPU_SMP := true
-ARCH_ARM_HAVE_TLS_REGISTER := true
-
-TARGET_HARDWARE_3D := false
-TARGET_BOARD_PLATFORM := msm8952
-TARGET_BOOTLOADER_BOARD_NAME := msm8952
-
-BOARD_KERNEL_BASE        := 0x80000000
-BOARD_KERNEL_PAGESIZE    := 2048
-BOARD_KERNEL_TAGS_OFFSET := 0x01E00000
-BOARD_RAMDISK_OFFSET     := 0x02000000
-TARGET_USES_UNCOMPRESSED_KERNEL := false
-
-# Enables Adreno RS driver
-#OVERRIDE_RS_DRIVER := libRSDriver_adreno.so
-
-# Shader cache config options
-# Maximum size of the  GLES Shaders that can be cached for reuse.
-# Increase the size if shaders of size greater than 12KB are used.
-MAX_EGL_CACHE_KEY_SIZE := 12*1024
-
-# Maximum GLES shader cache size for each app to store the compiled shader
-# binaries. Decrease the size if RAM or Flash Storage size is a limitation
-# of the device.
-MAX_EGL_CACHE_SIZE := 2048*1024
-
-# Use signed boot and recovery image
-#TARGET_BOOTIMG_SIGNED := true
-
-TARGET_USERIMAGES_USE_EXT4 := true
-BOARD_CACHEIMAGE_FILE_SYSTEM_TYPE := ext4
-BOARD_PERSISTIMAGE_FILE_SYSTEM_TYPE := ext4
-TARGET_USE_MDTP := true
-TARGET_USES_AOSP := false
-BOARD_KERNEL_CMDLINE := console=ttyHSL0,115200,n8 androidboot.console=ttyHSL0 androidboot.hardware=qcom user_debug=30 msm_rtb.filter=0x237 ehci-hcd.park=3 androidboot.bootdevice=7824900.sdhci lpm_levels.sleep_disabled=1 earlyprintk
-BOARD_KERNEL_SEPARATED_DT := true
-
-BOARD_EGL_CFG := device/qcom/msm8952_32/egl.cfg
-
-BOARD_BOOTIMAGE_PARTITION_SIZE := 0x02000000
-BOARD_RECOVERYIMAGE_PARTITION_SIZE := 0x02000000
-BOARD_SYSTEMIMAGE_PARTITION_SIZE := 2684354560
-BOARD_USERDATAIMAGE_PARTITION_SIZE := 10737418240
+BOARD_SYSTEMIMAGE_PARTITION_SIZE := 268435456
+BOARD_USERDATAIMAGE_PARTITION_SIZE := 134217728
 BOARD_CACHEIMAGE_PARTITION_SIZE := 268435456
-BOARD_PERSISTIMAGE_PARTITION_SIZE := 33554432
-BOARD_FLASH_BLOCK_SIZE := 131072 # (BOARD_KERNEL_PAGESIZE * 64)
 
+TARGET_BOARD_INFO_FILE := device/qcom/apq8076/board-info.txt
 
-# Add NON-HLOS files for ota upgrade
-ADD_RADIO_FILES ?= true
+PRODUCT_COPY_FILES += \
+    device/qcom/apq8076/fstab.qcom:root/fstab.${soc_name}
 
-# Added to indicate that protobuf-c is supported in this build
-PROTOBUF_SUPPORTED := false
+BOARD_SEPOLICY_DIRS += \
+    device/qcom/apq8076/sepolicy
+
+TARGET_BOARD_PLATFORM := msm8952
+
+TARGET_COMPILE_WITH_MSM_KERNEL := true
+BOARD_USES_QCOM_HARDWARE := true
+
+USE_CAMERA_STUB := false
+BOARD_QTI_CAMERA_V2  := true
+
+BOARD_USES_ADRENO := true
+HAVE_ADRENO_SOURCE := true
+HAVE_ADRENO_SC_SOURCE := true
+HAVE_ADRENO_FIRMWARE := true
+USE_OPENGL_RENDERER := true
+TARGET_USES_C2D_COMPOSITION := true
+
+TARGET_NO_RPC := true
 TARGET_USES_ION := true
-TARGET_USES_NEW_ION_API :=true
-TARGET_USES_QCOM_BSP := true
 
-TARGET_TS_MAKEUP := true
+# Enable bluetooth
+BOARD_HAVE_BLUETOOTH_QCOM := true
+QCOM_BT_USE_SMD_TTY := true
+BLUETOOTH_HCI_USE_MCT := true
+BOARD_BLUETOOTH_BDROID_BUILDCFG_INCLUDE_DIR := device/qcom/common/bluetooth
 
-TARGET_RECOVERY_UPDATER_LIBS := librecovery_updater_msm
-TARGET_INIT_VENDOR_LIB := libinit_msm
-TARGET_PLATFORM_DEVICE_BASE := /devices/soc.0/
+CHROMATIX_VERSION := 0308
 
-#Add support for firmare upgrade on msm8952
-HAVE_SYNAPTICS_I2C_RMI4_FW_UPGRADE := true
-
-#add suffix variable to uniquely identify the board
-TARGET_BOARD_SUFFIX := _32
-
-#Use dlmalloc instead of jemalloc for mallocs
-MALLOC_IMPL := dlmalloc
-
-TARGET_LDPRELOAD := libNimsWrap.so
-
-#Enable HW based full disk encryption
-TARGET_HW_DISK_ENCRYPTION := true
-TARGET_CRYPTFS_HW_PATH := device/qcom/common/cryptfs_hw
-
-MAX_VIRTUAL_DISPLAY_DIMENSION := 2048
-
-# Enable sensor multi HAL
-USE_SENSOR_MULTI_HAL := true
-
-#Enable peripheral manager
-TARGET_PER_MGR_ENABLED := true
-
-TARGET_FORCE_HWC_FOR_VIRTUAL_DISPLAYS := true
-
-# Enable dex pre-opt to speed up initial boot
-ifeq ($(HOST_OS),linux)
-  ifeq ($(WITH_DEXPREOPT),)
-    WITH_DEXPREOPT := true
-    WITH_DEXPREOPT_PIC := true
-    ifneq ($(TARGET_BUILD_VARIANT),user)
-      # Retain classes.dex in APK's for non-user builds
-      DEX_PREOPT_DEFAULT := nostripping
-    endif
-  endif
-endif
+# Must be defined at the end of the file
+$(call add_device_packages)
