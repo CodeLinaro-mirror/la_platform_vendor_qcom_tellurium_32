@@ -57,5 +57,24 @@ BOARD_BLUETOOTH_BDROID_BUILDCFG_INCLUDE_DIR := device/qcom/common/bluetooth
 
 CHROMATIX_VERSION := 0308
 
+BOARD_KERNEL_PAGESIZE := 2048
+TARGET_BOOTIMG_SIGNED := true
+PRODUCT_SUPPORTS_VERITY := true
+ABOOT_MULTIPLE_BOOT_SLOT := true
+ABOOT_DISABLE_CHARGER_DETECTION := true
+ABOOT_NO_CACHE_PARTITON := true
+ABOOT_GETVAR_DYNAMIC_GETTERS := true
+
+BOOTLOADER_GCC_VERSION := arm-linux-androideabi-4.9
+
+USESECIMAGETOOL := true
+# Gensecimage generation of signed apps bootloader
+QTI_GENSECIMAGE_MSM_IDS := 8916
+# Use signed image as default
+QTI_GENSECIMAGE_SIGNED_DEFAULT := 8916
+#SECIMAGE tool feature flags
+export USES_SEC_POLICY_DEFAULT_SUBFOLDER_SIGN=1
+export USES_SEC_POLICY_INTEGRITY_CHECK=1
+
 # Must be defined at the end of the file
 $(call add_device_packages)
