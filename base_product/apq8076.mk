@@ -27,6 +27,7 @@
 
 $(call inherit-product, device/generic/brillo/brillo_base.mk)
 $(call inherit-product, device/qcom/common/common.mk)
+$(call inherit-product-if-exists, external/roboto-fonts/fonts.mk)
 
 PRODUCT_NAME := apq8076
 PRODUCT_BRAND := Brillo
@@ -36,3 +37,6 @@ PRODUCT_DEVICE := apq8076
 # Install Board-specific config file for weaved.
 PRODUCT_COPY_FILES += \
   device/qcom/apq8076/base_product/weaved.conf:system/etc/weaved/weaved.conf
+
+#Font configuration file
+PRODUCT_COPY_FILES += device/qcom/apq8076/fonts.xml:system/etc/fonts.xml
