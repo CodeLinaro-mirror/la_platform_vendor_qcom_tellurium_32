@@ -67,6 +67,13 @@ ABOOT_GETVAR_DYNAMIC_GETTERS := true
 
 BOOTLOADER_GCC_VERSION := arm-linux-androideabi-4.9
 
+FIPS_MAKE_ENABLE := false
+FIDO_MAKE_ENABLE := false
+MDTP_MAKE_ENABLE := false
+QSSP_RTIC_MAKE_ENABLE := false
+QMP_MAKE_ENABLE := false
+DRM_MAKE_ENABLE := false
+
 USESECIMAGETOOL := true
 # Gensecimage generation of signed apps bootloader
 QTI_GENSECIMAGE_MSM_IDS := 8916
