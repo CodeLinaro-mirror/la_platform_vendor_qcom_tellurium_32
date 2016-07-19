@@ -124,7 +124,7 @@ HAVE_SYNAPTICS_I2C_RMI4_FW_UPGRADE := true
 TARGET_BOARD_SUFFIX := _32
 
 #Use dlmalloc instead of jemalloc for mallocs
-MALLOC_IMPL := dlmalloc
+#MALLOC_IMPL := dlmalloc
 
 TARGET_LDPRELOAD := libNimsWrap.so
 
