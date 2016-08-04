@@ -56,7 +56,7 @@ endif
 # Audio configuration file
 PRODUCT_COPY_FILES += \
     device/qcom/msm8952_32/audio_policy.conf:system/etc/audio_policy.conf \
-    device/qcom/msm8952_32/audio_output_policy.conf:system/vendor/etc/audio_output_policy.conf \
+    device/qcom/msm8952_32/audio_io_policy.conf:system/vendor/etc/audio_io_policy.conf \
     device/qcom/msm8952_32/audio_effects.conf:system/vendor/etc/audio_effects.conf \
     device/qcom/msm8952_32/mixer_paths_mtp.xml:system/etc/mixer_paths_mtp.xml \
     device/qcom/msm8952_32/mixer_paths_qrd_skuh.xml:system/etc/mixer_paths_qrd_skuh.xml \
