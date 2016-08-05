@@ -221,3 +221,6 @@ camera.lowpower.record.enable=1
 
 #enable game colocation feature
 sched.colocate.enable=1
+
+#control wifi
+persist.qti.wifi.disable=0
