@@ -141,6 +141,12 @@ audio.offload.gapless.enabled=true
 #multi offload
 audio.offload.multiple.enabled=false
 
+#multiple compress record
+audio.record.multiple.enabled=true
+
+#enable apptype based multi record
+audio.apptype.multirec.enabled=true
+
 #enable pbe effects
 audio.safx.pbe.enabled=true
 #property for AudioSphere Post processing
