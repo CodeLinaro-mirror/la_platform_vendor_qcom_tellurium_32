@@ -54,6 +54,9 @@ media.video.encoder_pqp=true
 # Additional buffers shared between Camera and Video
 vidc.enc.dcvs.extra-buff-count=2
 
+#Enable video LPM
+vidc.debug.perf.mode=2
+
 #Audio voice concurrency related flags
 voice.playback.conc.disabled=true
 voice.record.conc.disabled=false
