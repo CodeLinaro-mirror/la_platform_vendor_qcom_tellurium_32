@@ -944,7 +944,7 @@
     </path>
 
     <path name="handset-mic">
-        <path name="adc1" />
+        <path name="dmic1" />
     </path>
 
     <path name="anc-handset">
