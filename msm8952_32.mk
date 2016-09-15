@@ -196,7 +196,3 @@ PRODUCT_PROPERTY_OVERRIDES += \
 
 PRODUCT_SUPPORTS_VERITY := true
 PRODUCT_SYSTEM_VERITY_PARTITION := /dev/block/bootdevice/by-name/system
-
-#for android_filesystem_config.h
-PRODUCT_PACKAGES += \
-    fs_config_files
