@@ -95,11 +95,9 @@
     </path>
 
     <path name="listen-ape-handset-mic">
-        <ctl name="LOOPBACK Mode" value="ENABLE" />
         <ctl name="AIF1_CAP Mixer SLIM TX1" value="1"/>
         <ctl name="SLIM TX1 MUX" value="DEC1" />
         <ctl name="DEC1 MUX" value="DMIC1" />
-        <ctl name="IIR1 INP1 MUX" value="DEC1" />
     </path>
 
     <path name="listen-ape-handset-dmic">
