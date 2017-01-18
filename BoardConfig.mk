@@ -71,6 +71,10 @@ TARGET_USES_C2D_COMPOSITION := true
 TARGET_NO_RPC := true
 TARGET_USES_ION := true
 
+#Enable HW based full disk encryption
+TARGET_HW_DISK_ENCRYPTION := true
+TARGET_CRYPTFS_HW_PATH := device/qcom/common/cryptfs_hw
+
 # Enable bluetooth
 BOARD_HAVE_BLUETOOTH_QCOM := true
 QCOM_BT_USE_SMD_TTY := true
