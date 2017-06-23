@@ -24,7 +24,7 @@ endif
 TARGET_KERNEL_CROSS_COMPILE_PREFIX := $(PWD)/prebuilts/gcc/linux-x86/arm/arm-eabi-4.8/bin/arm-eabi-
 BOARD_USES_GENERIC_AUDIO := true
 USE_CLANG_PLATFORM_BUILD := true
-TARGET_DISABLE_DASH := false
+TARGET_DISABLE_DASH := true
 
 -include $(QCPATH)/common/msm8952_32/BoardConfigVendor.mk
 TARGET_COMPILE_WITH_MSM_KERNEL := true
@@ -50,8 +50,6 @@ TARGET_USES_PCI_RCS := false
 # Enables CSVT
 TARGET_USES_CSVT := true
 
-TARGET_GLOBAL_CFLAGS += -mfpu=neon -mfloat-abi=softfp
-TARGET_GLOBAL_CPPFLAGS += -mfpu=neon -mfloat-abi=softfp
 TARGET_CPU_ABI  := armeabi-v7a
 TARGET_CPU_ABI2 := armeabi
 TARGET_CPU_VARIANT := cortex-a53
@@ -91,8 +89,7 @@ TARGET_USERIMAGES_USE_EXT4 := true
 BOARD_CACHEIMAGE_FILE_SYSTEM_TYPE := ext4
 BOARD_PERSISTIMAGE_FILE_SYSTEM_TYPE := ext4
 TARGET_USE_MDTP := true
-TARGET_USES_AOSP := false
-BOARD_KERNEL_CMDLINE := console=ttyHSL0,115200,n8 androidboot.console=ttyHSL0 androidboot.hardware=qcom user_debug=30 msm_rtb.filter=0x237 ehci-hcd.park=3 androidboot.bootdevice=7824900.sdhci lpm_levels.sleep_disabled=1 earlyprintk
+BOARD_KERNEL_CMDLINE := console=ttyHSL0,115200,n8 androidboot.console=ttyHSL0 androidboot.hardware=qcom user_debug=30 msm_rtb.filter=0x237 ehci-hcd.park=3 androidboot.bootdevice=7824900.sdhci lpm_levels.sleep_disabled=1 earlyprintk androidboot.selinux=permissive
 #BOARD_KERNEL_SEPARATED_DT := true
 
 BOARD_EGL_CFG := device/qcom/msm8952_32/egl.cfg
@@ -113,7 +110,6 @@ ADD_RADIO_FILES ?= true
 PROTOBUF_SUPPORTED := false
 TARGET_USES_ION := true
 TARGET_USES_NEW_ION_API :=true
-TARGET_USES_QCOM_BSP := true
 
 #TARGET_TS_MAKEUP := true
 
@@ -130,8 +126,13 @@ TARGET_BOARD_SUFFIX := _32
 #Use dlmalloc instead of jemalloc for mallocs
 #MALLOC_IMPL := dlmalloc
 
+ifeq ($(TARGET_USES_AOSP), true)
 #Enable HW based full disk encryption
+TARGET_HW_DISK_ENCRYPTION := false
+else
+SDCLANG := true
 TARGET_HW_DISK_ENCRYPTION := true
+endif
 TARGET_CRYPTFS_HW_PATH := device/qcom/common/cryptfs_hw
 
 MAX_VIRTUAL_DISPLAY_DIMENSION := 2048
@@ -155,5 +156,7 @@ ifeq ($(HOST_OS),linux)
     endif
   endif
 endif
+
+FEATURE_QCRIL_UIM_SAP_SERVER_MODE := true
 
 BOARD_HAL_STATIC_LIBRARIES := libhealthd.msm
