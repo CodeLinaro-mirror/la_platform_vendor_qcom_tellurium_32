@@ -24,6 +24,7 @@ TARGET_USES_MEDIA_EXTENSIONS := true
 
 -include $(QCPATH)/common/config/qtic-config.mk
 
+DEVICE_PACKAGE_OVERLAYS := device/qcom/msm8952_32/overlay
 
 # media_profiles and media_codecs xmls for msm8952
 ifeq ($(TARGET_ENABLE_QC_AV_ENHANCEMENTS), true)
