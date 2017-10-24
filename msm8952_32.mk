@@ -223,6 +223,15 @@ PRODUCT_PACKAGES += android.hardware.health@1.0-impl \
                     android.hardware.health@1.0-service \
                     libhealthd.msm
 
+KMGK_USE_QTI_SERVICE := false
+#Enable AOSP KEYMASTER and GATEKEEPER HIDLs
+ifneq ($(KMGK_USE_QTI_SERVICE), true)
+  PRODUCT_PACKAGES += android.hardware.gatekeeper@1.0-impl \
+                      android.hardware.gatekeeper@1.0-service \
+                      android.hardware.keymaster@3.0-impl \
+                      android.hardware.keymaster@3.0-service
+endif
+
 # Fingerprint feature
 PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/android.hardware.fingerprint.xml:system/etc/permissions/android.hardware.fingerprint.xml \
