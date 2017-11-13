@@ -127,14 +127,10 @@ TARGET_BOARD_SUFFIX := _32
 #Use dlmalloc instead of jemalloc for mallocs
 #MALLOC_IMPL := dlmalloc
 
-ifeq ($(TARGET_USES_AOSP), true)
 #Enable HW based full disk encryption
 SDCLANG := true
 TARGET_HW_DISK_ENCRYPTION := true
 TARGET_CRYPTFS_HW_PATH := device/qcom/common/cryptfs_hw
-else
-TARGET_HW_DISK_ENCRYPTION := false
-endif
 
 MAX_VIRTUAL_DISPLAY_DIMENSION := 2048
 
