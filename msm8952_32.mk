@@ -7,6 +7,9 @@ TARGET_USES_AOSP := true
 
 TARGET_USES_HWC2 := true
 
+# Enable SOTER in keymaster
+TARGET_ENABLE_SOTER := true
+
 ifeq ($(TARGET_USES_AOSP), true)
 # Add QC Video Enhancements flag
 else
